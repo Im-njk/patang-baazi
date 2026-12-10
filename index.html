@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patang Baazi</title>
-<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game about kite fighting over Jaipur-style rooftops on a festival afternoon. The player steers a kite with the mouse, finger or arrow keys, cuts rival kites' strings in pech fights, rides changing wind, keeps the kite high above the rooftops and buys stronger manjha from a dropdown with coins as the string weakens. Three difficulty levels, crows to dodge, combos and power-ups; bright turquoise sky, pink rooftops and paper kites.">
+<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game about kite fighting over Jaipur-style rooftops on a festival afternoon. The player steers a kite with the mouse, finger or arrow keys, cuts rival kites' strings, rides changing wind and keeps the kite high above the rooftops. Three difficulty levels, crows to dodge, combos and power-ups; bright turquoise sky, pink rooftops and paper kites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,14 +12,14 @@
    IDEA: a kite-fight afternoon over a pink city — the game is a painted sky in a carved jharokha frame
    PICTURE: the live canvas: sky, sun, chhatri rooftops, paper kites with manjha strings, crows, wind
    COLOUR and TYPE: turquoise sky, Jaipur pink, saffron accent; Baloo 2 throughout
-   LAYOUT: slim score bar, big stage with a manjha shop in its corner, overlays centred on the stage */
+   LAYOUT: slim score bar, big stage, overlays centred on the stage */
 :root{color-scheme:light dark;--bg:light-dark(#fff4e6,#1c0f14);--ink:light-dark(#3a1420,#ffe9d6);--pink:#d65a76;--deep:#8f2f4a;--saf:#ff9f1c;--tq:#1fb5c4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-button,select{font:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -48,11 +48,6 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-o
 <style>
 .stage{position:relative;flex:1;margin:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior:none;border:6px solid var(--pink);border-top:0;border-radius:0 0 28px 28px;overflow:hidden;touch-action:none;background:#7fd6e0}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
-.stage:not(.on) .shop{display:none}
-.shop{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:8px;background:rgba(58,20,32,.78);color:#fff4e6;border-radius:14px;padding:6px 8px 6px 12px;z-index:2;max-width:calc(100% - 16px)}
-.shop .coins{font-weight:800;color:#ffd27a;white-space:nowrap;font-size:16px}
-.shop label{font-size:13px;opacity:.8;white-space:nowrap}
-.shop select{height:40px;border-radius:10px;border:2px solid #ffd27a;background:#fff4e6;color:#3a1420;font-size:16px;padding:0 6px;max-width:190px}
 .ov{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(58,20,32,.45);z-index:3}
 .ov[hidden]{display:none}
 .card{max-height:100%;overflow:auto;background:#fff4e6;color:#3a1420;border-radius:24px;padding:clamp(20px,4vw,34px);max-width:460px;width:100%;text-align:center;box-shadow:0 14px 0 var(--deep),0 30px 60px rgba(0,0,0,.3);border:4px solid var(--pink)}
@@ -68,16 +63,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-o
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #c2700a}
 .tch{display:none}
 @media(pointer:coarse){.tch{display:list-item}.mse{display:none}}
-@media(max-width:600px){.stage{border-width:4px;border-radius:0 0 20px 20px}.card{border-radius:20px;padding:18px}.card ul{font-size:15px;margin:8px 0 12px}.card p{font-size:15px}.shop{top:auto;bottom:8px;right:8px;padding:4px 6px 4px 10px;gap:6px}.shop label{display:none}.shop select{max-width:150px;height:38px}}
+@media(max-width:600px){.stage{border-width:4px;border-radius:0 0 20px 20px}.card{border-radius:20px;padding:18px}.card ul{font-size:15px;margin:8px 0 12px}.card p{font-size:15px}}
 @media(max-height:520px){.card h2{font-size:30px}.card ul{margin:6px 0 8px}.card li{margin:1px 0}.big{font-size:40px}}
 </style>
 <main class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <div class="shop" id="shop">
-    <span class="coins" id="coins">0 sikke</span>
-    <label for="manjha">Manjha</label>
-    <select id="manjha" aria-label="Manjha khareedo"></select>
-  </div>
   <div class="ov" id="start">
     <div class="card">
       <h2>Patang Baazi</h2>
@@ -85,11 +75,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-o
       <ul>
         <li class="mse">Mouse ya arrow keys se apni <b>laal patang</b> udao.</li>
         <li class="tch">Screen par <b>kahin bhi</b> ungli ghumao, patang uske saath chalegi.</li>
-        <li>Dusri patang ki <b>dor</b> se pech ladao. Dor jitni mazboot, jeetne ke chance utne zyada.</li>
+        <li>Dusri patang ki <b>dor</b> ke aar-paar apni patang le jao — <b>Kaate!</b></li>
         <li><b>Neeche mat raho:</b> laal line ke neeche zyada der rahe to patang chhat se takra jaati hai.</li>
         <li><b>Hawa</b> badalti rehti hai. Tez hawa patang ko bahaati hai, dheemi hawa mein patang girti hai.</li>
-        <li><b>Dor</b> dheere-dheere ghisti hai. Patang kaat ke <b>sikke</b> kamao aur upar <b>Manjha</b> dropdown se naya manjha lo.</li>
-        <li>Kauve aur seedhi takkar se bacho. Sunehra tara = double points + sikke, dil = extra jaan.</li>
+        <li>Kauve aur seedhi takkar se bacho. Sunehra tara = double points, dil = extra jaan.</li>
       </ul>
       <div class="lvl" role="group" aria-label="Mushkil level">
         <button data-d="easy" aria-pressed="false">Aasaan</button>
@@ -123,16 +112,11 @@ const COLS=[['#ffcc29','#ff7b00'],['#22c3a6','#0b6e8a'],['#a05cff','#ff5ca8'],['
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-/* difficulty + manjha tables */
+/* difficulty table */
 const DIFF={
-  easy:{name:'Aasaan',spd:.85,low:4.5,decay:.55,bird:1.3,spawn:1.15,wind:.7},
-  normal:{name:'Normal',spd:1.1,low:3,decay:1,bird:1,spawn:1,wind:1},
-  hard:{name:'Mushkil',spd:1.3,low:2.2,decay:1.3,bird:.75,spawn:.85,wind:1.3}
-};
-const MANJHA={
-  saadi:{name:'Saadi dor',price:0,fill:70,decay:.9,cost:6,col:'#f4efe4'},
-  bareilly:{name:'Bareilly manjha',price:15,fill:100,decay:.6,cost:4,col:'#d1213c'},
-  ahmedabad:{name:'Ahmedabad manjha',price:35,fill:100,decay:.35,cost:2.5,col:'#6a2cc2'}
+  easy:{name:'Aasaan',spd:.85,low:4.5,bird:1.3,spawn:1.15,wind:.7},
+  normal:{name:'Normal',spd:1.1,low:3,bird:1,spawn:1,wind:1},
+  hard:{name:'Mushkil',spd:1.3,low:2.2,bird:.75,spawn:.85,wind:1.3}
 };
 let diff='normal';
 try{diff=localStorage.getItem('patangDiff')||'normal';if(!DIFF[diff])diff='normal'}catch(e){}
@@ -160,7 +144,7 @@ const sWind=()=>tone(180,.6,'sine',.05,90);
 const sWarn=()=>tone(880,.08,'square',.05);
 
 /* ---------- state ---------- */
-let run=false,paused=false,autoPaused=false,t=0,score=0,lives=3,combo=0,comboT=0,dbl=0,shake=0,coins=0,str=60,mj='saadi',lowT=0,warnT=0,reason='';
+let run=false,paused=false,autoPaused=false,t=0,score=0,lives=3,combo=0,comboT=0,dbl=0,shake=0,lowT=0,warnT=0,reason='';
 let P,en=[],birds=[],pw=[],parts=[],pops=[],spE=0,spB=0,spP=0,keys={},best=0,lastIn='mouse';
 const wind={s:.8,dir:-1,ts:.8,tdir:-1,next:5};
 const bestKey=()=>'patangBest_'+diff;
@@ -169,22 +153,14 @@ loadBest();
 
 function reset(){
   P={x:W*.35,y:H*.35,tx:W*.35,ty:H*.35,inv:0,rot:0};
-  en=[];birds=[];pw=[];parts=[];pops=[];t=0;score=0;lives=3;combo=0;comboT=0;dbl=0;coins=0;mj='saadi';str=MANJHA.saadi.fill;lowT=0;reason='';
+  en=[];birds=[];pw=[];parts=[];pops=[];t=0;score=0;lives=3;combo=0;comboT=0;dbl=0;lowT=0;reason='';
   Object.assign(wind,{s:.8,dir:-1,ts:.8,tdir:-1,next:6});
-  spE=.6;spB=5*DIFF[diff].bird;spP=10;hud();shopUI();
+  spE=.6;spB=5*DIFF[diff].bird;spP=10;hud();
 }
 function hud(){
   $('sc').textContent=score;$('cb').textContent='x'+Math.max(1,combo);
   $('lives').textContent='♥'.repeat(Math.max(0,lives))||'–';$('bs').textContent=best;
 }
-function shopUI(){
-  $('coins').textContent=coins+' sikke';
-  const s=$('manjha');
-  s.innerHTML='<option value="">'+MANJHA[mj].name+' ('+Math.round(str)+'%)</option>'+Object.entries(MANJHA).map(([k,m])=>
-    '<option value="'+k+'"'+(coins<m.price?' disabled':'')+'>'+m.name+' – '+(m.price?m.price+' sikke':'muft')+'</option>').join('');
-  s.value='';
-}
-let shopTick=0;
 
 /* ---------- input ---------- */
 let drag=null;
@@ -196,24 +172,14 @@ cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',end
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||'wasd'.includes(e.key.toLowerCase()))lastIn='key';if(e.key==='p'||e.key==='P'||e.key==='Escape')togglePause();if(e.key.startsWith('Arrow')&&run)e.preventDefault()});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||'wasd'.includes(e.key.toLowerCase()))lastIn='key';if(e.key==='p'||e.key==='P'||e.key==='Escape')togglePause();if(e.key.startsWith('Arrow')&&run)e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 
-/* manjha dropdown: game pauses while it is open */
-const sel=$('manjha');
-sel.addEventListener('focus',()=>{if(run&&!paused){paused=true;autoPaused=true}});
-function unAuto(){if(autoPaused){autoPaused=false;paused=false;last=performance.now()}}
-sel.addEventListener('blur',unAuto);
-sel.addEventListener('change',()=>{
-  const k=sel.value,m=MANJHA[k];
-  if(m&&coins>=m.price&&run){coins-=m.price;mj=k;str=m.fill;sPow();pop(W/2,H*.3,m.name+' laga!','#ffe066')}
-  shopUI();sel.blur();unAuto();
-});
 
 /* ---------- spawns ---------- */
 function spawnEnemy(){
   const d=DIFF[diff],s=rnd(16,24)*SC,c=COLS[(Math.random()*COLS.length)|0];
-  en.push({x:W+40,by:rnd(36,H*.62),y:0,vx:-rnd(70,130)*SC*d.spd*(1+t/80),ph:rnd(0,6),amp:rnd(14,44)*SC,s,c,ax:rnd(60,200)*SC,cut:0,lost:0,rot:0,vr:0,vy:0,a:1});
+  en.push({x:W+40,by:rnd(36,H*.62),y:0,vx:-rnd(70,130)*SC*d.spd*(1+t/80),ph:rnd(0,6),amp:rnd(14,44)*SC,s,c,ax:rnd(60,200)*SC,cut:0,rot:0,vr:0,vy:0,a:1});
 }
 function spawnBird(){birds.push({x:W+30,y:rnd(30,H*.7),vx:-rnd(210,310)*SC*DIFF[diff].spd*(1+t/150),ph:0,wob:rnd(1,3)});sCaw()}
 function spawnPow(){pw.push({x:rnd(W*.2,W*.85),y:-20,k:Math.random()<.4?'h':'g',ph:0})}
@@ -244,7 +210,7 @@ function updWind(dt){
 
 /* ---------- update ---------- */
 function update(dt){
-  t+=dt;const d=DIFF[diff],m=MANJHA[mj];
+  t+=dt;const d=DIFF[diff];
   updWind(dt);
   const sp=420*SC*dt;
   if(keys.arrowleft||keys.a)P.tx-=sp;if(keys.arrowright||keys.d)P.tx+=sp;if(keys.arrowup||keys.w)P.ty-=sp;if(keys.arrowdown||keys.s)P.ty+=sp;
@@ -264,10 +230,6 @@ function update(dt){
   if(P.y>lowLine){lowT+=dt;if((warnT-=dt)<=0&&lowT>d.low*.35){sWarn();warnT=.5;buzz(15)}}else lowT=Math.max(0,lowT-dt*1.5);
   if(lowT>=d.low){hurt('Patang bahut der neeche rahi aur chhat se takra gayi.','Chhat se takra gayi!');lowT=0;P.ty=H*.3;P.y=Math.min(P.y,H*.5)}
 
-  /* string wear */
-  str-=m.decay*d.decay*(1+wind.s*.25)*dt;
-  if(str<=0){str=0;if(hurt('Dor ghis ke toot gayi. Naya manjha samay par lena tha.','Dor toot gayi!')){mj='saadi';str=MANJHA.saadi.fill*.6}shopUI()}
-  if((shopTick-=dt)<=0){shopTick=.5;$('manjha').options[0].textContent=MANJHA[mj].name+' ('+Math.round(str)+'%)'}
 
   if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;hud()}}
   dbl=Math.max(0,dbl-dt);shake=Math.max(0,shake-dt);
@@ -281,17 +243,10 @@ function update(dt){
       e.x+=(e.vx+wx*40*SC)*dt;e.y=e.by+Math.sin(e.ph+t*1.6)*e.amp*(1+wind.s*.4);
       const dd=Math.hypot(P.x-e.x,P.y-e.y);
       if(dd<e.s+12*SC)hurt('Dusri patang se seedhi takkar ho gayi.');
-      else if(!e.lost&&segD(P.x,P.y,e.x,e.y+e.s,e.x+e.ax,H+30)<14*SC+2){
-        const win=clamp(.3+str/100*.75,.3,.98);
-        if(Math.random()<win){
-          e.cut=1;e.vr=rnd(-4,4);e.vy=-rnd(20,50);e.vx=-rnd(20,60);
-          combo=Math.min(combo+1,8);comboT=1.8;const pts=10*combo*(dbl>0?2:1);score+=pts;
-          const c=1+Math.floor(combo/2);coins+=c;str=Math.max(0,str-m.cost);
-          sCut(combo);buzz(18);burst(e.x,e.y,[e.c[0],e.c[1],'#fff']);pop(e.x,e.y-24,(combo>1?'Kaate! x'+combo:'Kaate!')+' +'+pts,dbl>0?'#ffe066':'#fff');hud();shopUI();
-        }else{
-          e.lost=1;str=Math.max(0,str-m.cost*1.5);
-          hurt('Kamzor dor ki wajah se pech haar gaye.','Pech haare!');shopUI();
-        }
+      else if(segD(P.x,P.y,e.x,e.y+e.s,e.x+e.ax,H+30)<14*SC+2){
+        e.cut=1;e.vr=rnd(-4,4);e.vy=-rnd(20,50);e.vx=-rnd(20,60);
+        combo=Math.min(combo+1,8);comboT=1.8;const pts=10*combo*(dbl>0?2:1);score+=pts;
+        sCut(combo);buzz(18);burst(e.x,e.y,[e.c[0],e.c[1],'#fff']);pop(e.x,e.y-24,(combo>1?'Kaate! x'+combo:'Kaate!')+' +'+pts,dbl>0?'#ffe066':'#fff');hud();
       }
     }else{e.x+=(e.vx+wx*60)*dt;e.y+=e.vy*dt;e.rot+=e.vr*dt;e.a-=dt*.35}
   }
@@ -302,8 +257,8 @@ function update(dt){
 
   for(const p of pw){p.y+=55*SC*dt;p.ph+=dt;p.x+=Math.sin(p.ph*2)*.6+wx*30*dt;
     if(Math.hypot(P.x-p.x,P.y-p.y)<34*SC){p.dead=1;sPow();buzz(30);
-      if(p.k==='h'){lives=Math.min(5,lives+1);pop(p.x,p.y-20,'+1 Jaan','#ffd6dc')}else{dbl=8;coins+=5;pop(p.x,p.y-20,'Double points! +5 sikke','#ffe066')}
-      burst(p.x,p.y,['#ffe066','#fff','#ff9f1c'],20);hud();shopUI()}}
+      if(p.k==='h'){lives=Math.min(5,lives+1);pop(p.x,p.y-20,'+1 Jaan','#ffd6dc')}else{dbl=8;pop(p.x,p.y-20,'Double points!','#ffe066')}
+      burst(p.x,p.y,['#ffe066','#fff','#ff9f1c'],20);hud()}}
   pw=pw.filter(p=>!p.dead&&p.y<H+30);
 
   for(const p of parts){p.x+=p.vx*dt+wx*40*dt;p.y+=p.vy*dt;p.vy+=260*dt;p.l-=dt}
@@ -368,22 +323,18 @@ function dangerZone(){
 }
 function panel(){
   if(!run)return;
-  const x=10,y=10,w=Math.round(186*Math.max(.85,SC)),lh=22;const rows=lowT>.05?3:2;
+  const x=10,y=10,w=Math.round(186*Math.max(.85,SC)),lh=22;const rows=lowT>.05?2:1;
   ctx.fillStyle='rgba(58,20,32,.72)';rr(x,y,w,12+rows*lh,12);ctx.fill();
   ctx.font='700 13px "Baloo 2",sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
   const bx=x+66,bw=w-76;
-  /* string strength */
-  let yy=y+6+lh/2;ctx.fillStyle='#fff4e6';ctx.fillText('Dor',x+10,yy);
-  ctx.fillStyle='rgba(255,255,255,.2)';rr(bx,yy-5,bw,10,5);ctx.fill();
-  const sc=str>55?'#3ddc84':str>25?'#ffc233':'#ff4f5e';ctx.fillStyle=(str<25&&Math.floor(t*6)%2)?'#fff':sc;rr(bx,yy-5,bw*str/100,10,5);ctx.fill();
   /* wind */
-  yy+=lh;ctx.fillStyle='#fff4e6';ctx.fillText('Hawa',x+10,yy);
+  let yy=y+6+lh/2;ctx.fillStyle='#fff4e6';ctx.fillText('Hawa',x+10,yy);
   const lbl=wind.s<.4?'Dheemi':wind.s>1.25?'Tez':'Theek';
   const ax=bx+18,al=8+wind.s*7;ctx.strokeStyle=wind.s<.4?'#ffc233':wind.s>1.25?'#7fdcff':'#fff';ctx.lineWidth=3;ctx.beginPath();
   const d=wind.dir>=0?1:-1;ctx.moveTo(ax-d*al,yy);ctx.lineTo(ax+d*al,yy);ctx.moveTo(ax+d*al,yy);ctx.lineTo(ax+d*(al-6),yy-5);ctx.moveTo(ax+d*al,yy);ctx.lineTo(ax+d*(al-6),yy+5);ctx.stroke();
   ctx.fillStyle=ctx.strokeStyle;ctx.fillText(lbl,ax+30,yy);
   /* low altitude */
-  if(rows>2){yy+=lh;const f=Math.min(1,lowT/DIFF[diff].low);ctx.fillStyle='#ffb3c0';ctx.fillText('Neeche!',x+10,yy);
+  if(rows>1){yy+=lh;const f=Math.min(1,lowT/DIFF[diff].low);ctx.fillStyle='#ffb3c0';ctx.fillText('Neeche!',x+10,yy);
     ctx.fillStyle='rgba(255,255,255,.2)';rr(bx,yy-5,bw,10,5);ctx.fill();ctx.fillStyle='#ff4f5e';rr(bx,yy-5,bw*f,10,5);ctx.fill()}
   ctx.textBaseline='alphabetic';
   if(dbl>0){ctx.font='700 15px "Baloo 2",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='rgba(60,15,30,.7)';const s='Double points '+Math.ceil(dbl)+'s';const ty=y+12+rows*lh+18;ctx.strokeText(s,x+2,ty);ctx.fillStyle='#ffe066';ctx.fillText(s,x+2,ty)}
@@ -404,10 +355,9 @@ function draw(){
     if(p.k==='h'){heart(p.x,p.y+bob,10*SC);ctx.fillStyle='#ff4f6d';ctx.fill()}else{star(p.x,p.y+bob,12*SC);ctx.fillStyle='#ffb703';ctx.fill()}}
   for(const b of birds)bird(b);
   if(P){
-    const axx=W*.08,ayy=H+10,m=MANJHA[mj];
-    ctx.strokeStyle=dbl>0?'#ffb703':m.col;ctx.lineWidth=.8+1.8*str/100;
-    if(str<25)ctx.setLineDash([6,4]);
-    ctx.beginPath();ctx.moveTo(axx,ayy);ctx.quadraticCurveTo((axx+P.x)/2+30+wind.dir*wind.s*40,(ayy+P.y)/2+40+Math.max(0,.6-wind.s)*60,P.x,P.y+18*SC);ctx.stroke();ctx.setLineDash([]);
+    const axx=W*.08,ayy=H+10;
+    ctx.strokeStyle=dbl>0?'#ffb703':'#d1213c';ctx.lineWidth=dbl>0?2.4:1.8;
+    ctx.beginPath();ctx.moveTo(axx,ayy);ctx.quadraticCurveTo((axx+P.x)/2+30+wind.dir*wind.s*40,(ayy+P.y)/2+40+Math.max(0,.6-wind.s)*60,P.x,P.y+18*SC);ctx.stroke();
     if(!(P.inv>0&&Math.floor(t*12)%2)){
       if(dbl>0){ctx.save();ctx.shadowColor='#ffd60a';ctx.shadowBlur=22;kite(P.x,P.y,20*SC,P.rot,'#ffd60a','#d1213c');ctx.restore()}
       else kite(P.x,P.y,20*SC,P.rot,'#ff3b4f','#ffd166');
@@ -450,7 +400,7 @@ $('play').onclick=start;$('again').onclick=start;$('resume').onclick=togglePause
 $('menu').onclick=()=>{$('over').hidden=true;$('start').hidden=false};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'×':'♪'};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!paused)togglePause()});
-shopUI();resize();
+resize();
 /* idle animation behind menus */
 let idling=false;
 function idleGo(){if(idling)return;idling=true;requestAnimationFrame(idle)}

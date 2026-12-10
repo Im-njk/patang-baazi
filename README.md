@@ -1,17 +1,25 @@
 # Patang Baazi
 
-An original HTML5 kite-fighting arcade game set over pink rooftops on a festival afternoon.
+An original HTML5 kite-fighting arcade game set over pink rooftops, from a sunny afternoon into a lantern-lit night. Single file, works on desktop and mobile.
+
+## Modes
+- **Khula aasmaan (endless):** Aasaan / Normal / Mushkil, separate best score for each. The sky turns from day to sunset to night (stars, moon, floating kandeel lanterns).
+- **Mission:** 7 missions that unlock one by one — cut kites against the clock, never drop below the red line, build a x5 combo, beat the Ustaad boss, survive a crow attack, fly in the rain, and a night double-boss fight.
+- **Aaj ka challenge (daily):** everyone gets the same seeded wind, kites and crows for the day; your daily best is saved.
 
 ## How to play
-- **Desktop:** steer your red kite with the mouse or the arrow keys / WASD.
-- **Mobile:** drag anywhere on the screen; the kite follows your finger without hiding under it.
-- Sweep your kite across a rival kite's **string** to cut it ("Kaate!").
-- **Stay high:** below the red dashed line a danger meter fills; stay too long and the kite hits the rooftops.
-- **Wind** keeps changing: strong wind pushes and shakes the kite, weak wind makes it sink.
-- Touching a rival kite directly or a **crow** costs a life.
-- Quick cuts build a combo (up to x8). Golden star = double points, heart = +1 life.
-- Three levels: Aasaan, Normal, Mushkil (separate best score for each).
-- P / Esc pauses.
+- **Desktop:** steer with the mouse or arrow keys / WASD. Hold the mouse button or **Space** to *kheench* (pull).
+- **Mobile:** drag anywhere to steer; hold the **Kheench** button at bottom-left to pull.
+- *Kheench* makes cuts surer and hits the boss faster but drags the kite down; letting go gives *dheel* and the kite rises.
+- Cross a rival kite's **string** to cut it ("Kaate!"). The big **Ustaad ki patang** needs 3 pech hits.
+- Stay above the red dashed line; wind and rain push and sink the kite.
+- Dodge crows, the chasing **cheel** (eagle) and direct collisions.
+- Power-ups: heart (+1 life), golden star (x2 points), shield, magnet (cuts nearby strings), clock (slows everything).
+
+## Look and sound
+- Unlockable kite designs by total kites cut: Laal-peela, Tiranga, Mor pankh, Raat ki rani, Sunehri.
+- Generated dhol + flute background music, cut whistles, "Kaate!" / "Wo kaata!" voice (browser speech), vibration on phones.
+- Sound button cycles: music + effects → effects only → off. P / Esc pauses.
 
 ## Run
-It's a single file: open `index.html` in any browser, or enable GitHub Pages for this repo.
+Open `index.html` in any browser, or play it on GitHub Pages: https://im-njk.github.io/patang-baazi/index.html

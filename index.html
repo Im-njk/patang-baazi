@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patang Baazi</title>
-<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game about kite fighting over Jaipur-style rooftops. The player steers a kite, cuts rival kites' strings, holds to pull for stronger pech, fights a three-hit boss kite, dodges crows and a chasing eagle, rides wind and rain, and plays from day into a lantern-lit night. Modes: endless with three levels, seven unlockable missions and a seeded daily challenge; unlockable kite designs, generated dhol music and sound effects.">
+<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game, in English with a Hindi switch, about kite fighting over Jaipur-style rooftops. The player steers a kite, cuts rival kites' strings, holds to pull for stronger pech, fights a three-hit boss kite, dodges crows and a chasing eagle, rides wind and rain, and plays from day into a lantern-lit night. Modes: endless with three levels, seven unlockable missions and a seeded daily challenge; unlockable kite designs, generated dhol music and sound effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,13 +36,13 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--saf);outline-
 @media(max-width:380px){.bar h1{display:none}.st:first-of-type{margin-inline-start:auto}}
 </style>
 <header class="bar">
-  <h1>Patang Baazi</h1>
-  <div class="st"><small>Score</small><b id="sc">0</b></div>
-  <div class="st"><small>Combo</small><b id="cb">x1</b></div>
-  <div class="st hide-s"><small>Best</small><b id="bs">0</b></div>
-  <div class="st"><small>Jaan</small><b id="lives">♥♥♥</b></div>
-  <button class="ib" id="snd" aria-label="Awaaz: music aur effects">♫</button>
-  <button class="ib" id="pause" aria-label="Pause">II</button>
+  <h1 data-i="title">Patang Baazi</h1>
+  <div class="st"><small data-i="score">Score</small><b id="sc">0</b></div>
+  <div class="st"><small data-i="combo">Combo</small><b id="cb">x1</b></div>
+  <div class="st hide-s"><small data-i="best">Best</small><b id="bs">0</b></div>
+  <div class="st"><small data-i="lives">Lives</small><b id="lives">♥♥♥</b></div>
+  <button class="ib" id="snd" aria-label="Sound: music and effects">♫</button>
+  <button class="ib" id="pause" aria-label="Pause" data-ia="pauseAria">II</button>
 </header>
 
 <style>
@@ -72,6 +72,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--saf);outline-
 .sk[aria-pressed=true]{border-color:var(--deep);background:#fde8ec}
 .sk:disabled{opacity:.5;cursor:not-allowed}
 .sw{width:24px;height:24px;transform:rotate(45deg);border-radius:3px;margin:4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mc{position:relative}
+.lang{position:absolute;top:10px;right:10px;display:flex;border:2px solid var(--pink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;color:#3a1420;font-weight:800;font-size:13px;min-width:44px;min-height:32px;padding:0 8px}
+.lang button[aria-pressed=true]{background:var(--deep);color:#ffd27a}
 .dl{font-size:15px;background:#fff;border-radius:12px;padding:10px;margin:0}
 details{text-align:start;margin:12px 0 4px;font-size:15px}
 summary{font-weight:800;color:var(--deep);min-height:44px;display:flex;align-items:center;cursor:pointer}
@@ -87,59 +91,60 @@ details li{margin:3px 0}
 </style>
 <main class="stage" id="stage">
   <canvas id="cv"></canvas>
-  <button class="pull" id="pull" aria-label="Kheench: dabaye rakho">Kheench</button>
+  <button class="pull" id="pull" aria-label="Pull: hold down" data-ia="pullAria" data-i="pull">Pull</button>
 
   <div class="ov" id="start">
-    <div class="card">
-      <h2>Patang Baazi</h2>
-      <p>Chhat pe chalo, aasmaan tumhara hai!</p>
-      <div class="sub">Mode</div>
+    <div class="card mc">
+      <div class="lang" role="group" aria-label="Language / भाषा"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button></div>
+      <h2 data-i="title">Patang Baazi</h2>
+      <p data-i="sub">Head to the rooftop — the sky is yours!</p>
+      <div class="sub" data-i="mode">Mode</div>
       <div class="row" id="modes">
-        <button class="chip" data-m="endless">Khula aasmaan</button>
-        <button class="chip" data-m="mission">Mission</button>
-        <button class="chip" data-m="daily">Aaj ka challenge</button>
+        <button class="chip" data-m="endless" data-i="mEndless">Endless sky</button>
+        <button class="chip" data-m="mission" data-i="mMission">Missions</button>
+        <button class="chip" data-m="daily" data-i="mDaily">Daily challenge</button>
       </div>
       <div id="pEndless">
-        <div class="sub">Level</div>
+        <div class="sub" data-i="level">Level</div>
         <div class="row" id="lvls">
-          <button class="chip" data-d="easy">Aasaan</button>
-          <button class="chip" data-d="normal">Normal</button>
-          <button class="chip" data-d="hard">Mushkil</button>
+          <button class="chip" data-d="easy" data-i="easy">Easy</button>
+          <button class="chip" data-d="normal" data-i="normal">Normal</button>
+          <button class="chip" data-d="hard" data-i="hard">Hard</button>
         </div>
       </div>
-      <div id="pMission" hidden><div class="sub">Mission chuno</div><div class="ms" id="mlist"></div></div>
-      <div id="pDaily" hidden><div class="sub">Aaj ka challenge</div><p class="dl" id="dtext"></p></div>
-      <div class="sub">Tumhari patang</div>
+      <div id="pMission" hidden><div class="sub" data-i="pickM">Pick a mission</div><div class="ms" id="mlist"></div></div>
+      <div id="pDaily" hidden><div class="sub" data-i="dailyH">Today's challenge</div><p class="dl" id="dtext"></p></div>
+      <div class="sub" data-i="yourKite">Your kite</div>
       <div class="row" id="skins"></div>
       <details>
-        <summary>Kaise khelein</summary>
+        <summary data-i="how">How to play</summary>
         <ul>
-          <li class="mse">Mouse ya arrow keys se patang udao. <b>Mouse dabaye rakho</b> ya <b>Space</b> = kheench.</li>
-          <li class="tch">Screen par ungli ghumao. Neeche baayein <b>Kheench</b> button dabaye rakho.</li>
-          <li><b>Kheench</b> se pech pakka aur tez, par patang neeche jhukti hai. Chhodo to <b>dheel</b> milti hai aur patang upar uthti hai.</li>
-          <li>Dusri patang ki dor ke aar-paar jao: <b>Kaate!</b> Badi <b>Ustaad ki patang</b> ko 3 baar pech lagana padta hai.</li>
-          <li>Laal line ke neeche zyada der mat raho. Hawa aur baarish patang ko bahaati aur girati hain.</li>
-          <li>Kauve, cheel aur seedhi takkar se bacho. Power-ups: dil, sunehra tara (x2), shield, magnet, ghadi (sab dheema).</li>
+          <li class="mse" data-ih="h1"></li>
+          <li class="tch" data-ih="h2"></li>
+          <li data-ih="h3"></li>
+          <li data-ih="h4"></li>
+          <li data-ih="h5"></li>
+          <li data-ih="h6"></li>
         </ul>
       </details>
-      <button class="go" id="play">Udao!</button>
+      <button class="go" id="play">Fly!</button>
     </div>
   </div>
 
   <div class="ov" id="over" hidden>
     <div class="card">
-      <h2 id="ovT">Wo kaata!</h2>
+      <h2 id="ovT">Kite down!</h2>
       <p id="why"></p>
       <div class="big" id="fin">0</div>
       <p id="fin2"></p>
       <p id="unl" style="font-weight:800;color:#c2700a"></p>
-      <button class="go" id="next" hidden>Agla mission</button>
-      <button class="go" id="again">Phir se udao</button>
-      <p><button class="lk" id="menu">Menu</button></p>
+      <button class="go" id="next" hidden data-i="next">Next mission</button>
+      <button class="go" id="again" data-i="again">Fly again</button>
+      <p><button class="lk" id="menu" data-i="menu">Menu</button></p>
     </div>
   </div>
   <div class="ov" id="paused" hidden>
-    <div class="card"><h2>Ruko zara</h2><p>Game ruka hua hai.</p><button class="go" id="resume">Chalo</button><p><button class="lk" id="quit">Menu par jao</button></p></div>
+    <div class="card"><h2 data-i="hold">Hold on</h2><p data-i="paused">Game paused.</p><button class="go" id="resume" data-i="go">Go</button><p><button class="lk" id="quit" data-i="toMenu">Back to menu</button></p></div>
   </div>
 </main>
 
@@ -151,30 +156,107 @@ let R=Math.random;
 const rnd=(a,b)=>a+R()*(b-a);                 /* gameplay randomness (seeded in daily mode) */
 const mr=(a,b)=>a+Math.random()*(b-a);        /* visual-only randomness */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- language: English by default, Hindi switch ---------- */
+const I18N={
+en:{title:'Patang Baazi',score:'Score',combo:'Combo',best:'Best',lives:'Lives',pull:'Pull',pullAria:'Pull: hold down',pauseAria:'Pause',
+ sub:'Head to the rooftop — the sky is yours!',mode:'Mode',level:'Level',pickM:'Pick a mission',dailyH:"Today's challenge",yourKite:'Your kite',
+ mEndless:'Endless sky',mMission:'Missions',mDaily:'Daily challenge',easy:'Easy',normal:'Normal',hard:'Hard',how:'How to play',
+ h1:'Steer with the mouse or arrow keys. <b>Hold the mouse button</b> or <b>Space</b> to pull.',
+ h2:'Drag anywhere on the screen to steer. Hold the <b>Pull</b> button at bottom-left.',
+ h3:'<b>Pulling</b> makes cuts surer and faster, but the kite dips. Let go to give <b>slack</b> and the kite rises.',
+ h4:'Cross another kite\'s string to cut it: <b>Kaate!</b> The big <b>Ustaad kite</b> needs 3 hits.',
+ h5:'Don\'t stay below the red line too long. Wind and rain push your kite around and drag it down.',
+ h6:'Dodge crows, the eagle and head-on crashes. Power-ups: heart, gold star (x2), shield, magnet, clock (slow-mo).',
+ fly:'Fly!',startM:'Start mission',again:'Fly again',next:'Next mission',menu:'Menu',hold:'Hold on',paused:'Game paused.',go:'Go',toMenu:'Back to menu',
+ sndAll:'Sound: music and effects',sndFx:'Sound: effects only',sndOff:'Sound off',
+ m1t:'Warm-up',m1d:'Cut 8 kites in 30 seconds',m1p:'Cuts {0}/8',
+ m2t:'Fly high',m2d:'Stay above the red line for 40 seconds',m2p:'Stay high',
+ m3t:'Combo master',m3d:'Build a x5 combo in 60 seconds',m3p:'Best combo x{0}/5',
+ m4t:'Duel the Ustaad',m4d:'Beat the Ustaad kite',m4p:'Ustaad {0}/1',
+ m5t:'Crow attack',m5d:'Survive 45 seconds of crows',m5p:'Survive',
+ m6t:'Kite in the rain',m6d:'Cut 10 kites in 45 seconds of rain',m6p:'Cuts {0}/10',
+ m7t:'Night battle',m7d:'Beat 2 Ustaad kites at night',m7p:'Ustaad {0}/2',
+ sk_classic:'Red-yellow',sk_tiranga:'Tiranga',sk_mor:'Peacock',sk_raat:'Night queen',sk_sona:'Golden',needCuts:'{0} cuts',
+ stDone:'Done ✓',stOpen:'Open',stLocked:'Locked',
+ dailyTxt:'Everyone gets the same wind, kites and crows today. Level: Normal. Your best today: {0}.',
+ bMission:'Mission: {0}',bDaily:'Daily challenge!',bBoss:'The Ustaad kite is here!',bWindHi:'Strong wind!',bWindLo:'The wind has dropped!',
+ bRain:'Rain! Your kite feels heavy',bRainEnd:'The rain has stopped',bBossCut:'Ustaad kite cut! +{0}',bRevive:'One more life! Fly!',
+ ouch:'Ouch!',shieldSave:'Shield saved you!',cut:'Kaate!',cutX:'Kaate! x{0}',pech:'Pech! {0} left',
+ roofHit:'Hit the roof!',caw:'Caw caw!',eagle:'Eagle!',
+ pH:'+1 Life',pG:'Double points!',pS:'Shield!',pM:'Magnet! Nearby strings get cut',pW:'Everything slowed!',
+ rRoof:'Your kite stayed low too long and hit the rooftops.',rBoss:'You crashed into the Ustaad kite.',rKite:'You crashed straight into another kite.',
+ rCrow:'A crow hit your kite.',rEagle:'An eagle swooped on your kite.',rLow:'You went below the red line.',rTime:'Time ran out.',
+ wind:'Wind',calm:'Calm',strong:'Strong',steady:'Steady',rain:' · Rain',low:'Low!',fPull:'Pulling!',fShield:'Shield',fMag:'Magnet {0}',fSlow:'Slow {0}',ustaad:'Ustaad',
+ tDown:'Kite down!',tWin:'Mission complete!',tFail:'Mission failed',tDaily:'Daily record!',tRec:'New record!',done:' — done!',
+ allDone:'All missions complete! You are a true Ustaad.',missionN:'Mission {0}: {1}',dailyBest:"Today's best: {0} · New challenge tomorrow",
+ lvl:'Level: {0}',bestN:'Best: {0}',total:' · Total cuts: {0}',unlock:'New kite unlocked: {0}!'},
+hi:{title:'पतंगबाज़ी',score:'स्कोर',combo:'कॉम्बो',best:'बेस्ट',lives:'जान',pull:'खींचो',pullAria:'खींचो: दबाए रखो',pauseAria:'रोको',
+ sub:'छत पर चलो, आसमान तुम्हारा है!',mode:'मोड',level:'लेवल',pickM:'मिशन चुनो',dailyH:'आज का चैलेंज',yourKite:'तुम्हारी पतंग',
+ mEndless:'खुला आसमान',mMission:'मिशन',mDaily:'आज का चैलेंज',easy:'आसान',normal:'नॉर्मल',hard:'मुश्किल',how:'कैसे खेलें',
+ h1:'माउस या ऐरो कीज़ से पतंग उड़ाओ। <b>माउस दबाए रखो</b> या <b>Space</b> = खींचो।',
+ h2:'स्क्रीन पर कहीं भी उंगली घुमाओ। नीचे बाएँ <b>खींचो</b> बटन दबाए रखो।',
+ h3:'<b>खींचने</b> से पेंच पक्का और तेज़ लगता है, पर पतंग नीचे झुकती है। छोड़ो तो <b>ढील</b> मिलती है और पतंग ऊपर उठती है।',
+ h4:'दूसरी पतंग की डोर के आर-पार जाओ: <b>काटे!</b> बड़ी <b>उस्ताद की पतंग</b> को 3 बार पेंच लगाना पड़ता है।',
+ h5:'लाल लाइन के नीचे ज़्यादा देर मत रहो। हवा और बारिश पतंग को बहाती और गिराती हैं।',
+ h6:'कौवे, चील और सीधी टक्कर से बचो। पावर-अप: दिल, सुनहरा तारा (x2), शील्ड, मैग्नेट, घड़ी (सब धीमा)।',
+ fly:'उड़ाओ!',startM:'मिशन शुरू',again:'फिर से उड़ाओ',next:'अगला मिशन',menu:'मेन्यू',hold:'रुको ज़रा',paused:'गेम रुका हुआ है।',go:'चलो',toMenu:'मेन्यू पर जाओ',
+ sndAll:'आवाज़: म्यूज़िक और इफ़ेक्ट',sndFx:'आवाज़: सिर्फ़ इफ़ेक्ट',sndOff:'आवाज़ बंद',
+ m1t:'गरमा-गरम शुरुआत',m1d:'30 सेकंड में 8 पतंगें काटो',m1p:'काटीं {0}/8',
+ m2t:'ऊँची उड़ान',m2d:'40 सेकंड तक लाल लाइन के नीचे मत जाओ',m2p:'ऊपर रहो',
+ m3t:'कॉम्बो उस्ताद',m3d:'60 सेकंड में x5 कॉम्बो बनाओ',m3p:'बेस्ट कॉम्बो x{0}/5',
+ m4t:'उस्ताद से पेंच',m4d:'उस्ताद की पतंग को हराओ',m4p:'उस्ताद {0}/1',
+ m5t:'कौवों का हमला',m5d:'45 सेकंड बचो, कौवे बहुत हैं',m5p:'बचे रहो',
+ m6t:'बारिश में पतंग',m6d:'बारिश में 45 सेकंड में 10 पतंगें काटो',m6p:'काटीं {0}/10',
+ m7t:'रात की बाज़ी',m7d:'रात में 2 उस्ताद पतंगें हराओ',m7p:'उस्ताद {0}/2',
+ sk_classic:'लाल-पीली',sk_tiranga:'तिरंगा',sk_mor:'मोर पंख',sk_raat:'रात की रानी',sk_sona:'सुनहरी',needCuts:'{0} कटीं',
+ stDone:'पूरा ✓',stOpen:'खुला',stLocked:'बंद',
+ dailyTxt:'आज सबके लिए एक जैसी हवा, पतंगें और कौवे। लेवल: नॉर्मल। आज का तुम्हारा बेस्ट: {0}।',
+ bMission:'मिशन: {0}',bDaily:'आज का चैलेंज!',bBoss:'उस्ताद की पतंग आ गई!',bWindHi:'तेज़ हवा!',bWindLo:'हवा रुक गई!',
+ bRain:'बारिश! पतंग भारी हो गई',bRainEnd:'बारिश रुक गई',bBossCut:'उस्ताद की पतंग कटी! +{0}',bRevive:'एक जान और! उड़ाओ!',
+ ouch:'आउच!',shieldSave:'शील्ड ने बचाया!',cut:'काटे!',cutX:'काटे! x{0}',pech:'पेंच! {0} बाकी',
+ roofHit:'छत से टकरा गई!',caw:'काँव काँव!',eagle:'चील!',
+ pH:'+1 जान',pG:'डबल पॉइंट्स!',pS:'शील्ड!',pM:'मैग्नेट! पास की डोर कटेगी',pW:'सब धीमा!',
+ rRoof:'पतंग बहुत देर नीचे रही और छत से टकरा गई।',rBoss:'उस्ताद की पतंग से टक्कर हो गई।',rKite:'दूसरी पतंग से सीधी टक्कर हो गई।',
+ rCrow:'कौवे से टकरा गए।',rEagle:'चील ने झपट्टा मारा।',rLow:'लाल लाइन के नीचे चले गए।',rTime:'समय खत्म हो गया।',
+ wind:'हवा',calm:'धीमी',strong:'तेज़',steady:'ठीक',rain:' · बारिश',low:'नीचे!',fPull:'खींचो!',fShield:'शील्ड',fMag:'मैग्नेट {0}',fSlow:'धीमा {0}',ustaad:'उस्ताद',
+ tDown:'वो काटा!',tWin:'मिशन पूरा!',tFail:'मिशन फेल',tDaily:'आज का रिकॉर्ड!',tRec:'नया रिकॉर्ड!',done:' — हो गया!',
+ allDone:'सारे मिशन पूरे! तुम असली उस्ताद हो।',missionN:'मिशन {0}: {1}',dailyBest:'आज का बेस्ट: {0} · कल नया चैलेंज आएगा',
+ lvl:'लेवल: {0}',bestN:'बेस्ट: {0}',total:' · कुल कटीं: {0}',unlock:'नई पतंग खुली: {0}!'}
+};
+let lang='en';try{if(localStorage.getItem('patangLang')==='hi')lang='hi'}catch(e){}
+const L=(k,...a)=>{let v=(I18N[lang][k]!==undefined?I18N[lang][k]:I18N.en[k]);if(v===undefined)return k;a.forEach((x,i)=>{v=v.split('{'+i+'}').join(x)});return v};
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=L(el.dataset.i)});
+  document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=L(el.dataset.ih)});
+  document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',L(el.dataset.ia))});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+}
+
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let q=Math.imul(a^a>>>15,1|a);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 
 const COLS=[['#ffcc29','#ff7b00'],['#22c3a6','#0b6e8a'],['#a05cff','#ff5ca8'],['#ff4f5e','#ffffff'],['#3a86ff','#ffbe0b'],['#06d6a0','#ef476f']];
 const DIFF={
-  easy:{name:'Aasaan',spd:.85,low:4.5,bird:1.3,spawn:1.15,wind:.7,eagle:45,boss:55},
-  normal:{name:'Normal',spd:1.1,low:3,bird:1,spawn:1,wind:1,eagle:30,boss:45},
-  hard:{name:'Mushkil',spd:1.3,low:2.2,bird:.75,spawn:.85,wind:1.3,eagle:18,boss:35}
+  easy:{name:'easy',spd:.85,low:4.5,bird:1.3,spawn:1.15,wind:.7,eagle:45,boss:55},
+  normal:{name:'normal',spd:1.1,low:3,bird:1,spawn:1,wind:1,eagle:30,boss:45},
+  hard:{name:'hard',spd:1.3,low:2.2,bird:.75,spawn:.85,wind:1.3,eagle:18,boss:35}
 };
 const MISSIONS=[
-  {t:'Garma-garam shuruaat',d:'30 second mein 8 patang kaato',limit:30,goal:()=>cuts>=8,prog:()=>'Kaate '+cuts+'/8'},
-  {t:'Oonchi udaan',d:'40 second tak laal line ke neeche mat jao',limit:40,survive:1,failLow:1,prog:()=>'Upar raho'},
-  {t:'Combo ustaad',d:'60 second mein x5 combo banao',limit:60,goal:()=>maxCombo>=5,prog:()=>'Best combo x'+maxCombo+'/5'},
-  {t:'Ustaad se pech',d:'Ustaad ki patang ko haraao',limit:70,bossAt:6,goal:()=>bosses>=1,prog:()=>'Ustaad '+bosses+'/1'},
-  {t:'Kauvon ka hamla',d:'45 second bacho, kauve bahut hain',limit:45,survive:1,birdMul:.35,prog:()=>'Bache raho'},
-  {t:'Baarish mein patang',d:'Baarish mein 45 second mein 10 patang kaato',limit:45,rain:1,goal:()=>cuts>=10,prog:()=>'Kaate '+cuts+'/10'},
-  {t:'Raat ki baazi',d:'Raat mein 2 Ustaad patang haraao',limit:100,night:1,bossAt:6,bossGap:25,eagleAt:20,goal:()=>bosses>=2,prog:()=>'Ustaad '+bosses+'/2'}
+  {t:'m1t',d:'m1d',limit:30,goal:()=>cuts>=8,prog:()=>L('m1p',cuts)},
+  {t:'m2t',d:'m2d',limit:40,survive:1,failLow:1,prog:()=>L('m2p')},
+  {t:'m3t',d:'m3d',limit:60,goal:()=>maxCombo>=5,prog:()=>L('m3p',maxCombo)},
+  {t:'m4t',d:'m4d',limit:70,bossAt:6,goal:()=>bosses>=1,prog:()=>L('m4p',bosses)},
+  {t:'m5t',d:'m5d',limit:45,survive:1,birdMul:.35,prog:()=>L('m5p')},
+  {t:'m6t',d:'m6d',limit:45,rain:1,goal:()=>cuts>=10,prog:()=>L('m6p',cuts)},
+  {t:'m7t',d:'m7d',limit:100,night:1,bossAt:6,bossGap:25,eagleAt:20,goal:()=>bosses>=2,prog:()=>L('m7p',bosses)}
 ];
 const SKINS=[
-  {id:'classic',name:'Laal-peela',need:0,c1:'#ff3b4f',c2:'#ffd166',pat:'plain',sw:'linear-gradient(90deg,#ffd166 50%,#ff3b4f 50%)'},
-  {id:'tiranga',name:'Tiranga',need:20,c1:'#ffffff',c2:'#ffffff',pat:'tri',sw:'linear-gradient(135deg,#ff9933 33%,#fff 33% 66%,#138808 66%)'},
-  {id:'mor',name:'Mor pankh',need:50,c1:'#0f8c8c',c2:'#1d4fa0',pat:'eye',sw:'radial-gradient(circle,#2a1a5e 18%,#e9c46a 20% 34%,#0f8c8c 36%)'},
-  {id:'raat',name:'Raat ki rani',need:100,c1:'#2b1d5c',c2:'#7a4dd8',pat:'stars',sw:'linear-gradient(90deg,#7a4dd8 50%,#2b1d5c 50%)'},
-  {id:'sona',name:'Sunehri',need:180,c1:'#ffd60a',c2:'#ff9f1c',pat:'glow',sw:'linear-gradient(90deg,#ff9f1c 50%,#ffd60a 50%)'}
+  {id:'classic',name:'sk_classic',need:0,c1:'#ff3b4f',c2:'#ffd166',pat:'plain',sw:'linear-gradient(90deg,#ffd166 50%,#ff3b4f 50%)'},
+  {id:'tiranga',name:'sk_tiranga',need:20,c1:'#ffffff',c2:'#ffffff',pat:'tri',sw:'linear-gradient(135deg,#ff9933 33%,#fff 33% 66%,#138808 66%)'},
+  {id:'mor',name:'sk_mor',need:50,c1:'#0f8c8c',c2:'#1d4fa0',pat:'eye',sw:'radial-gradient(circle,#2a1a5e 18%,#e9c46a 20% 34%,#0f8c8c 36%)'},
+  {id:'raat',name:'sk_raat',need:100,c1:'#2b1d5c',c2:'#7a4dd8',pat:'stars',sw:'linear-gradient(90deg,#7a4dd8 50%,#2b1d5c 50%)'},
+  {id:'sona',name:'sk_sona',need:180,c1:'#ffd60a',c2:'#ff9f1c',pat:'glow',sw:'linear-gradient(90deg,#ff9f1c 50%,#ffd60a 50%)'}
 ];
 
 /* ---------- save ---------- */
@@ -255,7 +337,7 @@ function reset(){
   spBoss=mission?(mission.bossAt||1e9):d.boss;
   spEagle=mission?(mission.eagleAt||1e9):d.eagle;
   rainT=mission&&mission.rain?1e9:0;rainNext=mission?1e9:50;
-  if(mission)setBanner('Mission: '+mission.t);else if(mode==='daily')setBanner('Aaj ka challenge!');
+  if(mission)setBanner(L('bMission',L(mission.t)));else if(mode==='daily')setBanner(L('bDaily'));
   hud();
 }
 function bestNow(){return mode==='daily'?(SV.daily.date===today()?SV.daily.best:0):mode==='mission'?'M'+(SV.mi+1):(+SV.best[curDiff]||0)}
@@ -293,7 +375,7 @@ function spawnEnemy(){
 }
 function spawnBoss(){
   en.push({boss:1,x:W+90,by:H*.3,y:H*.3,vx:-70*SC,ph:0,amp:18*SC,s:42*SC,c:['#2b2d42','#ef233c'],ax:130*SC,cut:0,rot:0,vr:0,vy:0,a:1,hp:3,cd:0,stay:16,leave:0});
-  setBanner('Ustaad ki patang aa gayi!');sWind();buzz([30,40,30]);
+  setBanner(L('bBoss'));sWind();buzz([30,40,30]);
 }
 function spawnBird(){birds.push({x:W+30,y:rnd(30,H*.7),vx:-rnd(210,310)*SC*DIFF[curDiff].spd*(1+t/150),ph:0,wob:rnd(1,3)});sCaw()}
 function spawnEagle(){const L=R()<.5;eagles.push({x:L?-60:W+60,y:rnd(40,H*.45),vx:0,vy:0,warn:1.3,chase:5.5,ph:0,side:L?-1:1});}
@@ -303,9 +385,9 @@ function burst(x,y,cols,n=18){for(let i=0;i<n;i++){const a=mr(0,7),v=mr(60,240);
 function pop(x,y,txt,c='#fff'){pops.push({x,y,txt,c,l:1.1})}
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;let u=((px-ax)*dx+(py-ay)*dy)/l;u=clamp(u,0,1);return Math.hypot(ax+u*dx-px,ay+u*dy-py)}
 
-function hurt(why,txt='Ouch!'){
+function hurt(why,txt){if(!txt)txt=L('ouch');
   if(!run||P.inv>0)return false;
-  if(shield){shield=false;P.inv=.9;pop(P.x,P.y-30,'Shield ne bachaya!','#bfe9ff');burst(P.x,P.y,['#7fdcff','#fff'],16);tone(600,.2,'triangle',.12,300);buzz(40);return false}
+  if(shield){shield=false;P.inv=.9;pop(P.x,P.y-30,L('shieldSave'),'#bfe9ff');burst(P.x,P.y,['#7fdcff','#fff'],16);tone(600,.2,'triangle',.12,300);buzz(40);return false}
   lives--;P.inv=1.6;shake=.35;combo=0;reason=why;sHit();buzz([60,40,90]);
   burst(P.x,P.y,['#ff4f5e','#fff','#ffcc29'],14);pop(P.x,P.y-30,txt,'#ffd6dc');hud();
   if(lives<=0)end('lose');return true;
@@ -314,14 +396,14 @@ function cutKite(e){
   e.cut=1;e.vr=rnd(-4,4);e.vy=-rnd(20,50);e.vx=-rnd(20,60);
   combo=Math.min(combo+1,8);maxCombo=Math.max(maxCombo,combo);comboT=1.8;cuts++;
   const pts=10*combo*(dbl>0?2:1);score+=pts;
-  sCut(combo);buzz(18);burst(e.x,e.y,[e.c[0],e.c[1],'#fff']);pop(e.x,e.y-24,(combo>1?'Kaate! x'+combo:'Kaate!')+' +'+pts,dbl>0?'#ffe066':'#fff');
-  if(combo>=3&&combo%3===0)say('Kaate!');hud();
+  sCut(combo);buzz(18);burst(e.x,e.y,[e.c[0],e.c[1],'#fff']);pop(e.x,e.y-24,(combo>1?L('cutX',combo):L('cut'))+' +'+pts,dbl>0?'#ffe066':'#fff');
+  if(combo>=3&&combo%3===0)say('काटे!');hud();
 }
 function hitBoss(e,pull){
   e.hp--;e.cd=pull?.45:.85;shake=.15;sPech();buzz([25,20,25]);burst(e.x+e.ax*.3,(e.y+H)/2,['#fff','#ffd166'],10);
-  if(e.hp>0){pop(e.x,e.y-50,'Pech! '+e.hp+' baaki','#ffe066');return}
+  if(e.hp>0){pop(e.x,e.y-50,L('pech',e.hp),'#ffe066');return}
   e.cut=1;e.vr=rnd(-3,3);e.vy=-30;e.vx=-40;bosses++;cuts++;
-  const pts=100*(dbl>0?2:1);score+=pts;setBanner('Ustaad ki patang kaati! +'+pts);say('Wo kaata!');
+  const pts=100*(dbl>0?2:1);score+=pts;setBanner(L('bBossCut',pts));say('वो काटा!');
   sPow();tone(1500,.3,'sine',.07,2800);burst(e.x,e.y,['#ef233c','#2b2d42','#ffd166','#fff'],40);buzz([40,30,40,30,90]);hud();
 }
 
@@ -333,7 +415,7 @@ function updWind(dt){
     wind.ts=r<.25?rnd(.1,.35):r<.6?rnd(.6,1.1):rnd(1.3,1.9)*Math.min(1.15,d.wind);
     if(R()<.35)wind.tdir=-wind.tdir;
     wind.next=rnd(4,8)/Math.sqrt(d.wind);
-    if(wind.ts>1.25){setBanner('Tez hawa!');sWind()}else if(wind.ts<.4){setBanner('Hawa ruk gayi!');sWind()}
+    if(wind.ts>1.25){setBanner(L('bWindHi'));sWind()}else if(wind.ts<.4){setBanner(L('bWindLo'));sWind()}
   }
   wind.s+=(wind.ts-wind.s)*Math.min(1,dt*.8);wind.dir+=(wind.tdir-wind.dir)*Math.min(1,dt*.8);
 }
@@ -346,7 +428,7 @@ function update(dt){
   if(keys.arrowleft||keys.a)P.tx-=sp;if(keys.arrowright||keys.d)P.tx+=sp;if(keys.arrowup||keys.w)P.ty-=sp;if(keys.arrowdown||keys.s)P.ty+=sp;
 
   /* rain events */
-  if(rainT>0){rainT-=dt;if(rainT<=0)setBanner('Baarish ruk gayi')}else if((rainNext-=dt)<=0){rainT=10;rainNext=rnd(60,80);setBanner('Baarish! Patang bhaari ho gayi');noise(ac?ac.currentTime:0,.4,.15,400)}
+  if(rainT>0){rainT-=dt;if(rainT<=0)setBanner(L('bRainEnd'))}else if((rainNext-=dt)<=0){rainT=10;rainNext=rnd(60,80);setBanner(L('bRain'));noise(ac?ac.currentTime:0,.4,.15,400)}
   const raining=rainT>0;
 
   /* wind, rain and pull move the kite */
@@ -362,10 +444,10 @@ function update(dt){
   /* low altitude danger */
   const lowLine=H*.6;
   if(P.y>lowLine){
-    if(mission&&mission.failLow){end('lose','Laal line ke neeche chale gaye.');return}
+    if(mission&&mission.failLow){end('lose',L('rLow'));return}
     lowT+=dt;if((warnT-=dt)<=0&&lowT>d.low*.35){sWarn();warnT=.5;buzz(15)}
   }else lowT=Math.max(0,lowT-dt*1.5);
-  if(lowT>=d.low){hurt('Patang bahut der neeche rahi aur chhat se takra gayi.','Chhat se takra gayi!');lowT=0;P.ty=H*.3;P.y=Math.min(P.y,H*.5);if(!run)return}
+  if(lowT>=d.low){hurt(L('rRoof'),L('roofHit'));lowT=0;P.ty=H*.3;P.y=Math.min(P.y,H*.5);if(!run)return}
 
   if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;hud()}}
   dbl=Math.max(0,dbl-dt);slow=Math.max(0,slow-dt);mag=Math.max(0,mag-dt);shake=Math.max(0,shake-dt);hapT-=dt;
@@ -389,7 +471,7 @@ function update(dt){
         e.by+=(clamp(P.y,50,H*.55)-e.by)*edt*.35;e.y=e.by+Math.sin(t*1.3)*e.amp;e.x+=Math.sin(t*.7)*12*edt;
       }else{e.x+=(e.vx+wx*40*SC)*edt;e.y=e.by+Math.sin(e.ph+t*1.6)*e.amp*(1+wind.s*.4)}
       const dd=Math.hypot(P.x-e.x,P.y-e.y);
-      if(dd<e.s*(e.boss?.85:1)+12*SC)hurt(e.boss?'Ustaad ki patang se takkar ho gayi.':'Dusri patang se seedhi takkar ho gayi.');
+      if(dd<e.s*(e.boss?.85:1)+12*SC)hurt(e.boss?L('rBoss'):L('rKite'));
       else{
         const ds=segD(P.x,P.y,e.x,e.y+e.s,e.x+e.ax,H+30);
         if(ds<cutR){if(e.boss){if(e.cd<=0)hitBoss(e,pull)}else cutKite(e)}
@@ -400,7 +482,7 @@ function update(dt){
   }
   en=en.filter(e=>e.x>-300&&e.a>0);
 
-  for(const b of birds){b.x+=(b.vx+wx*30)*edt;b.ph+=dt*14;b.y+=Math.sin(b.ph*.25)*b.wob;if(Math.hypot(P.x-b.x,P.y-b.y)<20*SC)hurt('Kauve se takra gaye.','Kaw kaw!');if(!run)return}
+  for(const b of birds){b.x+=(b.vx+wx*30)*edt;b.ph+=dt*14;b.y+=Math.sin(b.ph*.25)*b.wob;if(Math.hypot(P.x-b.x,P.y-b.y)<20*SC)hurt(L('rCrow'),L('caw'));if(!run)return}
   birds=birds.filter(b=>b.x>-40&&b.x<W+80);
 
   for(const g of eagles){
@@ -409,13 +491,13 @@ function update(dt){
     if(g.chase>0){g.chase-=edt;const a=Math.atan2(P.y-g.y,P.x-g.x),v=150*SC*d.spd;g.vx+=(Math.cos(a)*v-g.vx)*dt*1.6;g.vy+=(Math.sin(a)*v-g.vy)*dt*1.6}
     else{g.vx+=((g.x<W/2?-280:280)*SC-g.vx)*dt*2;g.vy+=(-140*SC-g.vy)*dt}
     g.x+=g.vx*edt;g.y+=g.vy*edt;
-    if(Math.hypot(P.x-g.x,P.y-g.y)<26*SC)hurt('Cheel ne jhapatta maara.','Cheel!');if(!run)return;
+    if(Math.hypot(P.x-g.x,P.y-g.y)<26*SC)hurt(L('rEagle'),L('eagle'));if(!run)return;
   }
   eagles=eagles.filter(g=>g.warn>0||g.chase>0||(g.x>-120&&g.x<W+120&&g.y>-120));
 
   for(const p of pw){p.y+=55*SC*dt;p.ph+=dt;p.x+=Math.sin(p.ph*2)*.6+wx*30*dt;
     if(Math.hypot(P.x-p.x,P.y-p.y)<34*SC){p.dead=1;sPow();buzz(30);
-      const msg={h:'+1 Jaan',g:'Double points!',s:'Shield!',m:'Magnet! Paas ki dor kategi',w:'Sab dheema!'}[p.k];
+      const msg=L({h:'pH',g:'pG',s:'pS',m:'pM',w:'pW'}[p.k]);
       if(p.k==='h')lives=Math.min(5,lives+1);else if(p.k==='g')dbl=8;else if(p.k==='s')shield=true;else if(p.k==='m')mag=7;else slow=6;
       pop(p.x,p.y-20,msg,'#ffe066');burst(p.x,p.y,['#ffe066','#fff','#ff9f1c'],20);hud()}}
   pw=pw.filter(p=>!p.dead&&p.y<H+30);
@@ -437,7 +519,7 @@ function update(dt){
   /* mission result */
   if(mission){
     if(mission.goal&&mission.goal()){end('win');return}
-    if(t>=mission.limit){if(mission.survive)end('win');else end('lose','Samay khatam ho gaya.');return}
+    if(t>=mission.limit){if(mission.survive)end('win');else end('lose',L('rTime'));return}
   }
 }
 
@@ -526,25 +608,25 @@ function dangerZone(){
 function panel(){
   if(!run)return;
   const x=10,y=10,w=Math.round(176*Math.max(.85,SC)),lh=22,pull=mPull||kPull||bPull;
-  const fx=[];if(pull)fx.push('Kheench!');if(shield)fx.push('Shield');if(mag>0)fx.push('Magnet '+Math.ceil(mag));if(slow>0)fx.push('Dheema '+Math.ceil(slow));if(dbl>0)fx.push('x2 '+Math.ceil(dbl));
+  const fx=[];if(pull)fx.push(L('fPull'));if(shield)fx.push(L('fShield'));if(mag>0)fx.push(L('fMag',Math.ceil(mag)));if(slow>0)fx.push(L('fSlow',Math.ceil(slow)));if(dbl>0)fx.push('x2 '+Math.ceil(dbl));
   const rows=1+(lowT>.05?1:0)+(fx.length?1:0);
   ctx.fillStyle='rgba(58,20,32,.75)';rr(x,y,w,12+rows*lh,12);ctx.fill();
   ctx.font='700 13px "Baloo 2",sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
   const bx=x+64,bw=w-74;let yy=y+6+lh/2;
-  ctx.fillStyle='#fff4e6';ctx.fillText('Hawa',x+10,yy);
-  const lbl=wind.s<.4?'Dheemi':wind.s>1.25?'Tez':'Theek',ax=bx+14,al=8+wind.s*7,dr=wind.dir>=0?1:-1;
+  ctx.fillStyle='#fff4e6';ctx.fillText(L('wind'),x+10,yy);
+  const lbl=wind.s<.4?L('calm'):wind.s>1.25?L('strong'):L('steady'),ax=bx+14,al=8+wind.s*7,dr=wind.dir>=0?1:-1;
   ctx.strokeStyle=wind.s<.4?'#ffc233':wind.s>1.25?'#7fdcff':'#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ax-dr*al,yy);ctx.lineTo(ax+dr*al,yy);ctx.moveTo(ax+dr*al,yy);ctx.lineTo(ax+dr*(al-6),yy-5);ctx.moveTo(ax+dr*al,yy);ctx.lineTo(ax+dr*(al-6),yy+5);ctx.stroke();
-  ctx.fillStyle=ctx.strokeStyle;ctx.fillText(lbl+(rainT>0?' · Baarish':''),ax+28,yy,x+w-(ax+28)-8);
-  if(lowT>.05){yy+=lh;const f=Math.min(1,lowT/DIFF[curDiff].low);ctx.fillStyle='#ffb3c0';ctx.fillText('Neeche!',x+10,yy);ctx.fillStyle='rgba(255,255,255,.2)';rr(bx,yy-5,bw,10,5);ctx.fill();ctx.fillStyle='#ff4f5e';rr(bx,yy-5,bw*f,10,5);ctx.fill()}
+  ctx.fillStyle=ctx.strokeStyle;ctx.fillText(lbl+(rainT>0?L('rain'):''),ax+28,yy,x+w-(ax+28)-8);
+  if(lowT>.05){yy+=lh;const f=Math.min(1,lowT/DIFF[curDiff].low);ctx.fillStyle='#ffb3c0';ctx.fillText(L('low'),x+10,yy);ctx.fillStyle='rgba(255,255,255,.2)';rr(bx,yy-5,bw,10,5);ctx.fill();ctx.fillStyle='#ff4f5e';rr(bx,yy-5,bw*f,10,5);ctx.fill()}
   if(fx.length){yy+=lh;ctx.fillStyle='#ffe066';ctx.fillText(fx.join(' · '),x+10,yy,w-18)}
   /* mission / boss box on the right */
   const boss=en.find(e=>e.boss&&!e.cut);
   if(mission||boss){
     const bw2=Math.min(220,W-w-34),bx2=W-10-bw2;let by=10;const hgt=(mission?44:0)+(boss?28:0)+8;
     ctx.fillStyle='rgba(58,20,32,.75)';rr(bx2,by,bw2,hgt,12);ctx.fill();
-    if(mission){ctx.fillStyle='#ffd27a';ctx.font='800 13px "Baloo 2",sans-serif';ctx.fillText('M'+(SV.mi+1)+': '+mission.t,bx2+10,by+14,bw2-20);
+    if(mission){ctx.fillStyle='#ffd27a';ctx.font='800 13px "Baloo 2",sans-serif';ctx.fillText('M'+(SV.mi+1)+': '+L(mission.t),bx2+10,by+14,bw2-20);
       ctx.fillStyle='#fff4e6';ctx.font='700 13px "Baloo 2",sans-serif';ctx.fillText(mission.prog()+' · '+Math.max(0,Math.ceil(mission.limit-t))+'s',bx2+10,by+33,bw2-20);by+=44}
-    if(boss){ctx.fillStyle='#fff4e6';ctx.font='700 13px "Baloo 2",sans-serif';ctx.fillText('Ustaad',bx2+10,by+16);for(let i=0;i<3;i++){ctx.fillStyle=i<boss.hp?'#ef233c':'rgba(255,255,255,.25)';rr(bx2+66+i*((bw2-80)/3),by+10,(bw2-80)/3-4,10,4);ctx.fill()}}
+    if(boss){ctx.fillStyle='#fff4e6';ctx.font='700 13px "Baloo 2",sans-serif';ctx.fillText(L('ustaad'),bx2+10,by+16);for(let i=0;i<3;i++){ctx.fillStyle=i<boss.hp?'#ef233c':'rgba(255,255,255,.25)';rr(bx2+66+i*((bw2-80)/3),by+10,(bw2-80)/3-4,10,4);ctx.fill()}}
   }
   ctx.textBaseline='alphabetic';
 }
@@ -606,17 +688,17 @@ function end(res,why){
   if(!run)return;run=false;stage.classList.remove('on');mPull=kPull=false;pbUp();
   if(why)reason=why;
   const before=SKINS.filter(s=>SV.total>=s.need).length;SV.total+=cuts;const newSk=SKINS.filter(s=>SV.total>=s.need).slice(before);
-  let title='Wo kaata!',l2='';$('next').hidden=true;
+  let title=L('tDown'),l2='';$('next').hidden=true;
   if(mission){
-    if(res==='win'){SV.done[SV.mi]=true;title='Mission poora!';reason=mission.d+' — ho gaya!';say('Shabaash!');
-      if(SV.mi<MISSIONS.length-1)$('next').hidden=false;else l2='Saare mission poore! Tum asli ustaad ho.'}
-    else title='Mission fail';
-    l2=l2||'Mission '+(SV.mi+1)+': '+mission.t;
-  }else if(mode==='daily'){const td=today();if(SV.daily.date!==td)SV.daily={date:td,best:0};if(score>SV.daily.best){SV.daily.best=score;title='Aaj ka record!'}l2='Aaj ka best: '+SV.daily.best+' · Kal naya challenge aayega'}
-  else{const b=+SV.best[curDiff]||0;if(score>b&&score>0){SV.best[curDiff]=score;title='Naya record!';l2='Level: '+DIFF[curDiff].name}else l2='Best: '+b+' · Level: '+DIFF[curDiff].name}
+    if(res==='win'){SV.done[SV.mi]=true;title=L('tWin');reason=L(mission.d)+L('done');say('शाबाश!');
+      if(SV.mi<MISSIONS.length-1)$('next').hidden=false;else l2=L('allDone')}
+    else title=L('tFail');
+    l2=l2||L('missionN',SV.mi+1,L(mission.t));
+  }else if(mode==='daily'){const td=today();if(SV.daily.date!==td)SV.daily={date:td,best:0};if(score>SV.daily.best){SV.daily.best=score;title=L('tDaily')}l2=L('dailyBest',SV.daily.best)}
+  else{const b=+SV.best[curDiff]||0;if(score>b&&score>0){SV.best[curDiff]=score;title=L('tRec');l2=L('lvl',L(DIFF[curDiff].name))}else l2=L('bestN',b)+' · '+L('lvl',L(DIFF[curDiff].name))}
   persist();hud();
-  $('ovT').textContent=title;$('why').textContent=reason;$('fin').textContent=score;$('fin2').textContent=l2+' · Kul kaate: '+SV.total;
-  $('unl').textContent=newSk.length?'Nayi patang khuli: '+newSk.map(s=>s.name).join(', ')+'!':'';
+  $('ovT').textContent=title;$('why').textContent=reason;$('fin').textContent=score;$('fin2').textContent=l2+L('total',SV.total);
+  $('unl').textContent=newSk.length?L('unlock',newSk.map(s=>L(s.name)).join(', ')):'';
   draw();$('over').hidden=false;setTimeout(()=>$('again').focus(),50);menuUI();idleGo();
 }
 function togglePause(){if(!run)return;paused=!paused;$('paused').hidden=!paused;if(!paused)last=performance.now()}
@@ -627,12 +709,12 @@ function menuUI(){
   document.querySelectorAll('#modes .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===SV.mode));
   document.querySelectorAll('#lvls .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===SV.diff));
   $('pEndless').hidden=SV.mode!=='endless';$('pMission').hidden=SV.mode!=='mission';$('pDaily').hidden=SV.mode!=='daily';
-  $('mlist').innerHTML=MISSIONS.map((m,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===SV.mi)+'"'+(unlocked(i)?'':' disabled')+'><span class="n">'+(i+1)+'</span><span class="t">'+m.t+'</span><span class="d">'+m.d+'</span><span class="s">'+(SV.done[i]?'Poora ✓':unlocked(i)?'Khula':'Band')+'</span></button>').join('');
-  $('mlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{SV.mi=+b.dataset.i;persist();menuUI()});
-  const td=today();$('dtext').textContent='Aaj sabke liye ek jaisi hawa, patangen aur kauve. Level Normal. Aaj ka tumhara best: '+(SV.daily.date===td?SV.daily.best:0)+'.';
-  $('skins').innerHTML=SKINS.map(s=>{const ok=SV.total>=s.need;return'<button class="sk" data-s="'+s.id+'" aria-pressed="'+(s.id===SV.skin)+'"'+(ok?'':' disabled')+'><span class="sw" style="background:'+s.sw+'"></span>'+s.name+(ok?'':'<span>'+s.need+' kaate</span>')+'</button>'}).join('');
+  $('mlist').innerHTML=MISSIONS.map((m,i)=>'<button data-mi="'+i+'" aria-pressed="'+(i===SV.mi)+'"'+(unlocked(i)?'':' disabled')+'><span class="n">'+(i+1)+'</span><span class="t">'+L(m.t)+'</span><span class="d">'+L(m.d)+'</span><span class="s">'+(SV.done[i]?L('stDone'):unlocked(i)?L('stOpen'):L('stLocked'))+'</span></button>').join('');
+  $('mlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{SV.mi=+b.dataset.mi;persist();menuUI()});
+  const td=today();$('dtext').textContent=L('dailyTxt',SV.daily.date===td?SV.daily.best:0);
+  $('skins').innerHTML=SKINS.map(s=>{const ok=SV.total>=s.need;return'<button class="sk" data-s="'+s.id+'" aria-pressed="'+(s.id===SV.skin)+'"'+(ok?'':' disabled')+'><span class="sw" style="background:'+s.sw+'"></span>'+L(s.name)+(ok?'':'<span>'+L('needCuts',s.need)+'</span>')+'</button>'}).join('');
   $('skins').querySelectorAll('button').forEach(b=>b.onclick=()=>{SV.skin=b.dataset.s;persist();menuUI();if(!run)draw()});
-  $('play').textContent=SV.mode==='mission'?'Mission shuru':'Udao!';
+  $('play').textContent=SV.mode==='mission'?L('startM'):L('fly');applyLang();
   mode=SV.mode;curDiff=SV.mode==='endless'?SV.diff:'normal';mission=null;hud();
 }
 document.querySelectorAll('#modes .chip').forEach(b=>b.onclick=()=>{SV.mode=b.dataset.m;persist();menuUI()});
@@ -640,9 +722,10 @@ document.querySelectorAll('#lvls .chip').forEach(b=>b.onclick=()=>{SV.diff=b.dat
 $('play').onclick=start;$('again').onclick=start;$('resume').onclick=togglePause;$('pause').onclick=togglePause;
 $('next').onclick=()=>{SV.mi=Math.min(MISSIONS.length-1,SV.mi+1);persist();start()};
 $('menu').onclick=toMenu;$('quit').onclick=toMenu;
-const SND=[['♫','Awaaz: music aur effects'],['♪','Awaaz: sirf effects'],['×','Awaaz band']];
-$('snd').onclick=()=>{sndMode=(sndMode+1)%3;$('snd').textContent=SND[sndMode][0];$('snd').setAttribute('aria-label',SND[sndMode][1]);if(sndMode===2)try{speechSynthesis.cancel()}catch(e){}};
+const SND=[['♫','sndAll'],['♪','sndFx'],['×','sndOff']];
+$('snd').onclick=()=>{sndMode=(sndMode+1)%3;$('snd').textContent=SND[sndMode][0];$('snd').setAttribute('aria-label',L(SND[sndMode][1]));if(sndMode===2)try{speechSynthesis.cancel()}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!paused)togglePause()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('patangLang',lang)}catch(e){}menuUI();$('snd').setAttribute('aria-label',L(SND[sndMode][1]));if(!run)draw()});
 menuUI();resize();
 let idling=false;
 function idleGo(){if(idling)return;idling=true;requestAnimationFrame(idle)}

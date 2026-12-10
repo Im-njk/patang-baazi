@@ -1,6 +1,6 @@
 # Patang Baazi
 
-An original HTML5 kite-fighting arcade game set over pink rooftops, from a sunny afternoon into a lantern-lit night. Single file, works on desktop and mobile.
+An original HTML5 kite-fighting arcade game set over pink rooftops, from a sunny afternoon into a lantern-lit night. Single file, works on desktop and mobile. English by default, with an EN / हिं switch on the menu for Hindi.
 
 ## Modes
 - **Khula aasmaan (endless):** Aasaan / Normal / Mushkil, separate best score for each. The sky turns from day to sunset to night (stars, moon, floating kandeel lanterns).

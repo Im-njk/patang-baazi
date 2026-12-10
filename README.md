@@ -21,5 +21,8 @@ An original HTML5 kite-fighting arcade game set over pink rooftops, from a sunny
 - Generated dhol + flute background music, cut whistles, "Kaate!" / "Wo kaata!" voice (browser speech), vibration on phones.
 - Sound button cycles: music + effects → effects only → off. P / Esc pauses.
 
+## CrazyGames SDK
+The game includes the CrazyGames HTML5 SDK v3: loading and gameplay start/stop events, a midgame ad only between games, an optional rewarded ad for one extra life, happytime on a boss kill or a beaten record, and it honours the platform's mute setting. On CrazyGames it starts straight into gameplay. Anywhere else (GitHub Pages, local file) the SDK is simply skipped and there are no ads.
+
 ## Run
 Open `index.html` in any browser, or play it on GitHub Pages: https://im-njk.github.io/patang-baazi/index.html

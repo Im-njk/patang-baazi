@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patang Baazi</title>
-<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game, in English with a Hindi switch, about kite fighting over Jaipur-style rooftops. The player steers a kite, cuts rival kites' strings, holds to pull for stronger pech, fights a three-hit boss kite, dodges crows and a chasing eagle, rides wind and rain, and plays from day into a lantern-lit night. Modes: endless with three levels, seven unlockable missions and a seeded daily challenge; unlockable kite designs, generated dhol music and sound effects.">
+<meta name="claude:search" content="Patang Baazi is an original HTML5 arcade game, in English with a Hindi switch, about kite fighting over Jaipur-style rooftops. The player steers a kite, cuts rival kites' strings, holds to pull for stronger pech, fights a three-hit boss kite, dodges crows and a chasing eagle, rides wind and rain, and plays from day into a lantern-lit night. Modes: endless with three levels, seven unlockable missions and a seeded daily challenge; unlockable kite designs, generated dhol music and sound effects. Integrates the CrazyGames SDK for gameplay events and ads.">
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -84,6 +85,8 @@ details li{margin:3px 0}
 .big{font-size:52px;font-weight:800;color:var(--saf);line-height:1;margin:8px 0}
 .go{border:0;border-radius:16px;background:var(--saf);color:#3a1420;font-weight:800;font-size:22px;padding:10px 36px;min-height:52px;box-shadow:0 6px 0 #c2700a;margin-top:12px}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #c2700a}
+.go.rv{background:#3ddc84;box-shadow:0 6px 0 #1f9d57;font-size:19px;display:block;margin:12px auto 0}
+.go.rv[hidden]{display:none}
 .lk{border:0;background:none;color:#8f2f4a;text-decoration:underline;min-height:44px;font-weight:700;font-size:16px;padding:0 10px}
 .tch{display:none}
 @media(pointer:coarse){.tch{display:list-item}.mse{display:none}}
@@ -138,6 +141,7 @@ details li{margin:3px 0}
       <div class="big" id="fin">0</div>
       <p id="fin2"></p>
       <p id="unl" style="font-weight:800;color:#c2700a"></p>
+      <button class="go rv" id="revive" hidden data-i="revive">Watch an ad for 1 extra life</button>
       <button class="go" id="next" hidden data-i="next">Next mission</button>
       <button class="go" id="again" data-i="again">Fly again</button>
       <p><button class="lk" id="menu" data-i="menu">Menu</button></p>
@@ -189,7 +193,7 @@ en:{title:'Patang Baazi',score:'Score',combo:'Combo',best:'Best',lives:'Lives',p
  wind:'Wind',calm:'Calm',strong:'Strong',steady:'Steady',rain:' · Rain',low:'Low!',fPull:'Pulling!',fShield:'Shield',fMag:'Magnet {0}',fSlow:'Slow {0}',ustaad:'Ustaad',
  tDown:'Kite down!',tWin:'Mission complete!',tFail:'Mission failed',tDaily:'Daily record!',tRec:'New record!',done:' — done!',
  allDone:'All missions complete! You are a true Ustaad.',missionN:'Mission {0}: {1}',dailyBest:"Today's best: {0} · New challenge tomorrow",
- lvl:'Level: {0}',bestN:'Best: {0}',total:' · Total cuts: {0}',unlock:'New kite unlocked: {0}!'},
+ lvl:'Level: {0}',bestN:'Best: {0}',total:' · Total cuts: {0}',unlock:'New kite unlocked: {0}!',revive:'Watch an ad for 1 extra life',noAd:'No ad available right now. Try again later.'},
 hi:{title:'पतंगबाज़ी',score:'स्कोर',combo:'कॉम्बो',best:'बेस्ट',lives:'जान',pull:'खींचो',pullAria:'खींचो: दबाए रखो',pauseAria:'रोको',
  sub:'छत पर चलो, आसमान तुम्हारा है!',mode:'मोड',level:'लेवल',pickM:'मिशन चुनो',dailyH:'आज का चैलेंज',yourKite:'तुम्हारी पतंग',
  mEndless:'खुला आसमान',mMission:'मिशन',mDaily:'आज का चैलेंज',easy:'आसान',normal:'नॉर्मल',hard:'मुश्किल',how:'कैसे खेलें',
@@ -221,7 +225,7 @@ hi:{title:'पतंगबाज़ी',score:'स्कोर',combo:'कॉम
  wind:'हवा',calm:'धीमी',strong:'तेज़',steady:'ठीक',rain:' · बारिश',low:'नीचे!',fPull:'खींचो!',fShield:'शील्ड',fMag:'मैग्नेट {0}',fSlow:'धीमा {0}',ustaad:'उस्ताद',
  tDown:'वो काटा!',tWin:'मिशन पूरा!',tFail:'मिशन फेल',tDaily:'आज का रिकॉर्ड!',tRec:'नया रिकॉर्ड!',done:' — हो गया!',
  allDone:'सारे मिशन पूरे! तुम असली उस्ताद हो।',missionN:'मिशन {0}: {1}',dailyBest:'आज का बेस्ट: {0} · कल नया चैलेंज आएगा',
- lvl:'लेवल: {0}',bestN:'बेस्ट: {0}',total:' · कुल कटीं: {0}',unlock:'नई पतंग खुली: {0}!'}
+ lvl:'लेवल: {0}',bestN:'बेस्ट: {0}',total:' · कुल कटीं: {0}',unlock:'नई पतंग खुली: {0}!',revive:'विज्ञापन देखो, 1 जान और पाओ',noAd:'अभी कोई विज्ञापन उपलब्ध नहीं है। बाद में फिर कोशिश करो।'}
 };
 let lang='en';try{if(localStorage.getItem('patangLang')==='hi')lang='hi'}catch(e){}
 const L=(k,...a)=>{let v=(I18N[lang][k]!==undefined?I18N[lang][k]:I18N.en[k]);if(v===undefined)return k;a.forEach((x,i)=>{v=v.split('{'+i+'}').join(x)});return v};
@@ -268,6 +272,43 @@ if(!SKINS.some(s=>s.id===SV.skin))SV.skin='classic';if(!Array.isArray(SV.done))S
 const persist=()=>{try{localStorage.setItem('patangSave',JSON.stringify(SV))}catch(e){}};
 const unlocked=i=>i===0||!!SV.done[i-1];
 
+/* ---------- CrazyGames SDK v3 (works without it too, e.g. on GitHub Pages) ---------- */
+let CG=null,cgMute=false,adOn=false,revived=false,banked=0,happyBoss=false;
+const cg=f=>{try{if(CG)f(CG)}catch(e){}};
+function applyVol(){try{if(master)master.gain.value=(cgMute||adOn)?0:.9;if(cgMute||adOn)speechSynthesis.cancel()}catch(e){}}
+async function cgInit(){
+  try{
+    const S=window.CrazyGames&&window.CrazyGames.SDK;if(!S)return;
+    await S.init();CG=S;
+    cg(c=>c.game.loadingStart());
+    cgMute=!!(CG.game.settings&&CG.game.settings.muteAudio);
+    cg(c=>c.game.addSettingsChangeListener(st=>{cgMute=!!(st&&st.muteAudio);applyVol()}));
+    applyVol();
+  }catch(e){CG=null}
+}
+/* midgame ad only between games; the SDK itself keeps ads at least ~3 minutes apart */
+function midgame(go){
+  if(!CG){go();return}
+  let done=false,started=false;
+  const fin=()=>{if(done)return;done=true;adOn=false;applyVol();go()};
+  setTimeout(()=>{if(!started)fin()},6000);
+  try{CG.ad.requestAd('midgame',{adStarted:()=>{started=true;adOn=true;applyVol()},adFinished:fin,adError:fin})}catch(e){fin()}
+}
+/* rewarded ad: the player chooses it for one extra life, once per game; reward only in adFinished */
+function askRevive(){
+  if(!CG)return;
+  try{CG.ad.requestAd('rewarded',{
+    adStarted:()=>{adOn=true;applyVol()},
+    adFinished:()=>{adOn=false;applyVol();revive()},
+    adError:()=>{adOn=false;applyVol();$('why').textContent=L('noAd')}
+  })}catch(e){$('why').textContent=L('noAd')}
+}
+function revive(){
+  revived=true;lives=1;P.inv=2.5;P.tx=W*.35;P.ty=H*.3;lowT=0;birds=[];eagles=[];en=en.filter(e=>e.boss||e.x>W*.7);
+  $('over').hidden=true;$('revive').hidden=true;run=true;paused=false;stage.classList.add('on');setBanner(L('bRevive'));hud();
+  cg(c=>c.game.gameplayStart());last=performance.now();requestAnimationFrame(loop);
+}
+
 /* ---------- canvas & scenery ---------- */
 let W=800,H=500,dpr=1,SC=1,roofs=[],clouds=[],far=[],stars=[];
 function build(){
@@ -288,7 +329,7 @@ function mix(a,b,f){const A=rgb(a),B=rgb(b);return'rgb('+A.map((v,i)=>Math.round
 
 /* ---------- sound: effects, dhol + flute music, voice ---------- */
 let ac=null,sndMode=0,noiseBuf=null,master=null,lastSay=0;
-function initAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+function initAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);applyVol();
   noiseBuf=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume&&ac.resume()}catch(e){ac=null}}
 function tone(f,d,type='sine',v=.15,f2,at){if(!ac||sndMode===2)return;const o=ac.createOscillator(),g=ac.createGain(),t0=at||ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(master);o.start(t0);o.stop(t0+d+.02)}
 function noise(at,d,v,freq){if(!ac)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=freq;f.Q.value=1.2;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.001,at+d);s.connect(f).connect(g).connect(master);s.start(at);s.stop(at+d+.02)}
@@ -300,7 +341,7 @@ const sWind=()=>tone(180,.6,'sine',.05,90);
 const sWarn=()=>tone(880,.08,'square',.05);
 const sScreech=()=>{tone(1800,.5,'sawtooth',.05,900);tone(1400,.4,'square',.03,700)};
 const sPech=()=>{if(!ac||sndMode===2)return;noise(ac.currentTime,.12,.25,2500);tone(300,.1,'square',.06,180)};
-function say(txt){if(sndMode===2||!('speechSynthesis' in window))return;const n=performance.now();if(n-lastSay<2500)return;lastSay=n;
+function say(txt){if(sndMode===2||cgMute||adOn||!('speechSynthesis' in window))return;const n=performance.now();if(n-lastSay<2500)return;lastSay=n;
   try{const u=new SpeechSynthesisUtterance(txt);u.lang='hi-IN';u.rate=1.15;u.pitch=1.35;u.volume=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 /* music: kaharwa-style dhol loop with a pentatonic flute line */
 const STEP=60/104/2,PENTA=[0,2,4,7,9,12,14,16];let mNext=0,mStep=0,mNote=3;
@@ -314,7 +355,7 @@ function sched(s,at){
   if(s%4===0){mNote=clamp(mNote+Math.round(rnd2()*4-2),0,PENTA.length-1);const base=nt>.5?261.6:392;flute(at,base*Math.pow(2,PENTA[mNote]/12),STEP*(nt>.5?4:3))}
 }
 const rnd2=()=>Math.random();
-setInterval(()=>{if(!ac||sndMode!==0||!run||paused)return;const now=ac.currentTime;if(mNext<now)mNext=now+.05;while(mNext<now+.3){sched(mStep,mNext);mNext+=STEP;mStep=(mStep+1)%16}},90);
+setInterval(()=>{if(!ac||sndMode!==0||cgMute||adOn||!run||paused)return;const now=ac.currentTime;if(mNext<now)mNext=now+.05;while(mNext<now+.3){sched(mStep,mNext);mNext+=STEP;mStep=(mStep+1)%16}},90);
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
 
 /* ---------- game state ---------- */
@@ -330,7 +371,7 @@ function reset(){
   mission=mode==='mission'?MISSIONS[SV.mi]:null;
   P={x:W*.35,y:H*.35,tx:W*.35,ty:H*.35,inv:0,rot:0};
   en=[];birds=[];eagles=[];pw=[];parts=[];pops=[];drops=[];lanterns=[];
-  t=0;score=0;lives=3;combo=0;comboT=0;maxCombo=0;cuts=0;bosses=0;dbl=0;slow=0;mag=0;shield=false;lowT=0;reason='';banner=null;
+  revived=false;banked=0;happyBoss=false;t=0;score=0;lives=3;combo=0;comboT=0;maxCombo=0;cuts=0;bosses=0;dbl=0;slow=0;mag=0;shield=false;lowT=0;reason='';banner=null;
   const d=DIFF[curDiff];
   Object.assign(wind,{s:.8,dir:-1,ts:.8,tdir:-1,next:6});
   spE=.6;spB=(mission&&mission.birdMul?1.5:5)*d.bird;spP=9;
@@ -403,7 +444,7 @@ function hitBoss(e,pull){
   e.hp--;e.cd=pull?.45:.85;shake=.15;sPech();buzz([25,20,25]);burst(e.x+e.ax*.3,(e.y+H)/2,['#fff','#ffd166'],10);
   if(e.hp>0){pop(e.x,e.y-50,L('pech',e.hp),'#ffe066');return}
   e.cut=1;e.vr=rnd(-3,3);e.vy=-30;e.vx=-40;bosses++;cuts++;
-  const pts=100*(dbl>0?2:1);score+=pts;setBanner(L('bBossCut',pts));say('वो काटा!');
+  const pts=100*(dbl>0?2:1);score+=pts;setBanner(L('bBossCut',pts));if(!happyBoss){happyBoss=true;cg(c=>c.game.happytime())}say('वो काटा!');
   sPow();tone(1500,.3,'sine',.07,2800);burst(e.x,e.y,['#ef233c','#2b2d42','#ffd166','#fff'],40);buzz([40,30,40,30,90]);hud();
 }
 
@@ -682,12 +723,12 @@ function loop(ts){
 function start(){
   initAudio();
   $('start').hidden=true;$('over').hidden=true;$('paused').hidden=true;
-  reset();run=true;paused=false;stage.classList.add('on');last=performance.now();requestAnimationFrame(loop);
+  reset();run=true;paused=false;stage.classList.add('on');cg(c=>c.game.gameplayStart());last=performance.now();requestAnimationFrame(loop);
 }
 function end(res,why){
-  if(!run)return;run=false;stage.classList.remove('on');mPull=kPull=false;pbUp();
+  if(!run)return;run=false;stage.classList.remove('on');mPull=kPull=false;pbUp();cg(c=>c.game.gameplayStop());
   if(why)reason=why;
-  const before=SKINS.filter(s=>SV.total>=s.need).length;SV.total+=cuts;const newSk=SKINS.filter(s=>SV.total>=s.need).slice(before);
+  const before=SKINS.filter(s=>SV.total>=s.need).length;SV.total+=cuts-banked;banked=cuts;const newSk=SKINS.filter(s=>SV.total>=s.need).slice(before);
   let title=L('tDown'),l2='';$('next').hidden=true;
   if(mission){
     if(res==='win'){SV.done[SV.mi]=true;title=L('tWin');reason=L(mission.d)+L('done');say('शाबाश!');
@@ -695,14 +736,14 @@ function end(res,why){
     else title=L('tFail');
     l2=l2||L('missionN',SV.mi+1,L(mission.t));
   }else if(mode==='daily'){const td=today();if(SV.daily.date!==td)SV.daily={date:td,best:0};if(score>SV.daily.best){SV.daily.best=score;title=L('tDaily')}l2=L('dailyBest',SV.daily.best)}
-  else{const b=+SV.best[curDiff]||0;if(score>b&&score>0){SV.best[curDiff]=score;title=L('tRec');l2=L('lvl',L(DIFF[curDiff].name))}else l2=L('bestN',b)+' · '+L('lvl',L(DIFF[curDiff].name))}
+  else{const b=+SV.best[curDiff]||0;if(score>b&&score>0){if(b>0)cg(c=>c.game.happytime());SV.best[curDiff]=score;title=L('tRec');l2=L('lvl',L(DIFF[curDiff].name))}else l2=L('bestN',b)+' · '+L('lvl',L(DIFF[curDiff].name))}
   persist();hud();
   $('ovT').textContent=title;$('why').textContent=reason;$('fin').textContent=score;$('fin2').textContent=l2+L('total',SV.total);
   $('unl').textContent=newSk.length?L('unlock',newSk.map(s=>L(s.name)).join(', ')):'';
-  draw();$('over').hidden=false;setTimeout(()=>$('again').focus(),50);menuUI();idleGo();
+  draw();$('over').hidden=false;$('revive').hidden=!(CG&&lives<=0&&!revived);setTimeout(()=>$('again').focus(),50);menuUI();idleGo();
 }
-function togglePause(){if(!run)return;paused=!paused;$('paused').hidden=!paused;if(!paused)last=performance.now()}
-function toMenu(){run=false;stage.classList.remove('on');paused=false;$('paused').hidden=true;$('over').hidden=true;menuUI();$('start').hidden=false;idleGo()}
+function togglePause(){if(!run)return;paused=!paused;$('paused').hidden=!paused;if(!paused){last=performance.now();cg(c=>c.game.gameplayStart())}else cg(c=>c.game.gameplayStop())}
+function toMenu(){if(run)cg(c=>c.game.gameplayStop());run=false;stage.classList.remove('on');paused=false;$('paused').hidden=true;$('over').hidden=true;menuUI();$('start').hidden=false;idleGo()}
 
 /* ---------- menu ---------- */
 function menuUI(){
@@ -719,8 +760,8 @@ function menuUI(){
 }
 document.querySelectorAll('#modes .chip').forEach(b=>b.onclick=()=>{SV.mode=b.dataset.m;persist();menuUI()});
 document.querySelectorAll('#lvls .chip').forEach(b=>b.onclick=()=>{SV.diff=b.dataset.d;persist();menuUI()});
-$('play').onclick=start;$('again').onclick=start;$('resume').onclick=togglePause;$('pause').onclick=togglePause;
-$('next').onclick=()=>{SV.mi=Math.min(MISSIONS.length-1,SV.mi+1);persist();start()};
+let played=false;$('play').onclick=()=>{if(played)midgame(start);else{played=true;start()}};$('again').onclick=()=>{played=true;midgame(start)};$('revive').onclick=()=>{$('revive').hidden=true;askRevive()};$('resume').onclick=togglePause;$('pause').onclick=togglePause;
+$('next').onclick=()=>{SV.mi=Math.min(MISSIONS.length-1,SV.mi+1);persist();midgame(start)};
 $('menu').onclick=toMenu;$('quit').onclick=toMenu;
 const SND=[['♫','sndAll'],['♪','sndFx'],['×','sndOff']];
 $('snd').onclick=()=>{sndMode=(sndMode+1)%3;$('snd').textContent=SND[sndMode][0];$('snd').setAttribute('aria-label',L(SND[sndMode][1]));if(sndMode===2)try{speechSynthesis.cancel()}catch(e){}};
@@ -731,6 +772,11 @@ let idling=false;
 function idleGo(){if(idling)return;idling=true;requestAnimationFrame(idle)}
 function idle(ts){if(run){idling=false;return}t=ts/1000;for(const c of clouds){c.x-=c.v/60;if(c.x<-120)c.x=W+100}draw();requestAnimationFrame(idle)}
 idleGo();
+addEventListener('pointerdown',initAudio);addEventListener('keydown',initAudio);
+cgInit().then(()=>{
+  cg(c=>c.game.loadingStop());
+  if(CG&&CG.environment==='crazygames'&&!run){played=true;start()}
+});
 }
 </script>
 </body>
